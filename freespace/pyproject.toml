@@ -1,0 +1,12 @@
+[project]
+name = "free-space-advisor"
+version = "1.0.0"
+description = "Read-only Linux disk-space scanner and cleanup advisor"
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.scripts]
+free-space-advisor = "space_advisor:main"
+
+[tool.uv]
+package = false

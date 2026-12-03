@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / local config
+.env
+.env.*
+.sshgen.conf
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+*.swp
+*~

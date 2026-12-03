@@ -1,0 +1,20 @@
+  可以跨机器复用。wenshushu-transfer 采用 SKILL.md 格式，支持 Agent Skills 且能运行本地命令的客户端也可以使用。Python 脚本还能脱离 Codex 单独运行。目标机需要安装 uv
+  并能访问文叔叔，首次运行时 uv 会准备 Python 环境和依赖。脚本使用匿名登录，无需迁移账号或令牌。Codex 技能文档 (https://developers.openai.com/codex/skills) · uv 安装说明
+  (https://docs.astral.sh/uv/getting-started/installation/)
+
+  在这台机器上打包并拷贝，把 user@host 换成目标机的 SSH 地址。
+
+  tar --exclude='__pycache__' -czf wenshushu-transfer.tar.gz \
+    -C "$HOME/.codex/skills" wenshushu-transfer
+
+  scp wenshushu-transfer.tar.gz user@host:~/
+
+  在目标机上安装并检查。新版 Codex 的用户级技能目录是 ~/.agents/skills。
+
+  mkdir -p "$HOME/.agents/skills"
+  tar -xzf "$HOME/wenshushu-transfer.tar.gz" -C "$HOME/.agents/skills"
+
+  uv run --script \
+    "$HOME/.agents/skills/wenshushu-transfer/scripts/wenshushu.py" --help
+
+  装好后，在 Codex 里输入 $wenshushu-transfer 即可调用。技能没出现时，重启 Codex。
